@@ -7,7 +7,5 @@ venv/
 !.env.example
 *.db
 *.sqlite3
-*.log
-.pytest_cache/
 .DS_Store
 Thumbs.db

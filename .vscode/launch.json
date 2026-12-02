@@ -1,6 +1,6 @@
 {
   "version": "0.2.0",
   "configurations": [
-    { "name": "Rota Comum PE (Flask)", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/app.py", "console": "integratedTerminal", "env": { "PORT": "5000" } }
+    { "name": "AutoTech (Flask)", "type": "debugpy", "request": "launch", "program": "${workspaceFolder}/app.py", "console": "integratedTerminal", "env": { "PORT": "5000" } }
   ]
 }

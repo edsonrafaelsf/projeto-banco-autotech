@@ -1,19 +1,12 @@
 services:
   - type: web
-    name: rota-comum-pe
+    name: autotech
     runtime: python
     plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app --workers 1 --bind 0.0.0.0:$PORT
-    healthCheckPath: /health
     envVars:
-      - key: PYTHON_VERSION
-        value: 3.12.8
-      - key: SECRET_KEY
+      - key: AUTOTECH_SECRET
         generateValue: true
-      - key: SESSION_COOKIE_SECURE
-        value: "true"
-      - key: DATABASE_URL
-        sync: false
-      - key: ANTHROPIC_API_KEY
-        sync: false
+      - key: PYTHON_VERSION
+        value: 3.12.3
