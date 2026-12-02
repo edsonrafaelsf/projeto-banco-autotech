@@ -3,6 +3,6 @@
   "tasks": [
     { "label": "1. Instalar dependências", "type": "shell", "command": "py -m pip install -r requirements.txt", "problemMatcher": [] },
     { "label": "2. Iniciar servidor (http://127.0.0.1:5000)", "type": "shell", "command": "py app.py", "isBackground": true, "problemMatcher": [] },
-    { "label": "Recriar banco (apaga autotech.db)", "type": "shell", "command": "py -c \"import os; os.path.exists('autotech.db') and os.remove('autotech.db')\"", "problemMatcher": [] }
+    { "label": "Recriar banco demonstrativo (apaga rota_comum_pe.db)", "type": "shell", "command": "py -c \"import os; os.path.exists('rota_comum_pe.db') and os.remove('rota_comum_pe.db')\"", "problemMatcher": [] }
   ]
 }

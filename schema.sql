@@ -1,66 +1,69 @@
 PRAGMA foreign_keys = ON;
 
-CREATE TABLE Usuario (
+CREATE TABLE IF NOT EXISTS usuarios (
   id_usuario INTEGER PRIMARY KEY AUTOINCREMENT,
   nome TEXT NOT NULL,
   email TEXT NOT NULL UNIQUE,
   senha_hash TEXT NOT NULL,
-  perfil TEXT NOT NULL CHECK (perfil IN ('Cliente','Profissional','Admin')),
-  data_cadastro TEXT DEFAULT CURRENT_TIMESTAMP
+  perfil TEXT NOT NULL CHECK (perfil IN ('Morador','Estudante','Pessoa idosa','Educador','Agente comunitário')),
+  bairro TEXT,
+  data_cadastro TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
-CREATE TABLE Cliente (
-  id_cliente INTEGER PRIMARY KEY AUTOINCREMENT,
-  nome TEXT NOT NULL,
-  telefone TEXT
-);
-CREATE TABLE Profissional (
-  id_profissional INTEGER PRIMARY KEY AUTOINCREMENT,
-  nome TEXT NOT NULL,
-  especialidade TEXT
-);
-CREATE TABLE Servico (
-  id_servico INTEGER PRIMARY KEY AUTOINCREMENT,
-  nome TEXT NOT NULL UNIQUE
-);
-CREATE TABLE Componente (
-  id_componente INTEGER PRIMARY KEY AUTOINCREMENT,
+
+CREATE TABLE IF NOT EXISTS centros_apoio (
+  id_centro INTEGER PRIMARY KEY AUTOINCREMENT,
   nome TEXT NOT NULL UNIQUE,
-  estoque INTEGER NOT NULL DEFAULT 0 CHECK (estoque >= 0)
-);
-CREATE TABLE Projeto (
-  id_projeto INTEGER PRIMARY KEY AUTOINCREMENT,
   descricao TEXT NOT NULL,
-  status TEXT NOT NULL DEFAULT 'Aberta' CHECK (status IN ('Aberta','Em andamento','Concluída')),
-  prioridade TEXT NOT NULL DEFAULT 'Média' CHECK (prioridade IN ('Alta','Média','Baixa')),
-  id_cliente INTEGER NOT NULL REFERENCES Cliente(id_cliente),
-  id_servico INTEGER NOT NULL REFERENCES Servico(id_servico),
-  id_profissional INTEGER NOT NULL REFERENCES Profissional(id_profissional),
-  data_criacao TEXT DEFAULT CURRENT_TIMESTAMP
+  endereco TEXT NOT NULL,
+  bairro TEXT NOT NULL,
+  cidade TEXT NOT NULL DEFAULT 'Recife',
+  telefone TEXT,
+  acessibilidade TEXT NOT NULL DEFAULT 'Consulte o centro',
+  ativo INTEGER NOT NULL DEFAULT 1 CHECK (ativo IN (0, 1)),
+  data_cadastro TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
-CREATE TABLE ProjetoComponente (
-  id_projeto INTEGER NOT NULL REFERENCES Projeto(id_projeto) ON DELETE CASCADE,
-  id_componente INTEGER NOT NULL REFERENCES Componente(id_componente),
-  quantidade INTEGER NOT NULL DEFAULT 1 CHECK (quantidade > 0),
-  PRIMARY KEY (id_projeto, id_componente)
+
+CREATE TABLE IF NOT EXISTS servicos_acoes (
+  id_servico INTEGER PRIMARY KEY AUTOINCREMENT,
+  id_centro INTEGER NOT NULL REFERENCES centros_apoio(id_centro),
+  nome TEXT NOT NULL,
+  categoria TEXT NOT NULL CHECK (categoria IN (
+    'Educação','Cultura e saberes','Inclusão digital e maker',
+    'Acolhimento e cidadania','Apoio comunitário'
+  )),
+  descricao TEXT NOT NULL,
+  dias_horarios TEXT NOT NULL,
+  vagas_total INTEGER NOT NULL CHECK (vagas_total >= 0),
+  vagas_disponiveis INTEGER NOT NULL CHECK (
+    vagas_disponiveis >= 0 AND vagas_disponiveis <= vagas_total
+  ),
+  ativo INTEGER NOT NULL DEFAULT 1 CHECK (ativo IN (0, 1)),
+  data_cadastro TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE (id_centro, nome)
 );
-CREATE TABLE StatusHistorico (
-  id_historico INTEGER PRIMARY KEY AUTOINCREMENT,
-  id_projeto INTEGER NOT NULL REFERENCES Projeto(id_projeto) ON DELETE CASCADE,
-  status TEXT NOT NULL,
-  data_hora TEXT DEFAULT CURRENT_TIMESTAMP,
-  autor TEXT
+
+CREATE TABLE IF NOT EXISTS atendimentos (
+  id_atendimento INTEGER PRIMARY KEY AUTOINCREMENT,
+  id_usuario INTEGER NOT NULL REFERENCES usuarios(id_usuario),
+  id_servico INTEGER NOT NULL REFERENCES servicos_acoes(id_servico),
+  status TEXT NOT NULL DEFAULT 'Confirmado' CHECK (
+    status IN ('Solicitado','Confirmado','Concluído','Cancelado')
+  ),
+  data_solicitacao TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  data_atualizacao TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
-CREATE TABLE Nota (
-  id_nota INTEGER PRIMARY KEY AUTOINCREMENT,
-  titulo TEXT NOT NULL,
-  texto TEXT NOT NULL,
-  autor TEXT,
-  data_criacao TEXT DEFAULT CURRENT_TIMESTAMP
-);
-CREATE INDEX idx_projeto_status ON Projeto(status);
-CREATE VIEW vw_projetos_em_aberto AS
-  SELECT p.id_projeto, p.descricao, c.nome AS cliente, s.nome AS servico, p.status
-  FROM Projeto p
-  JOIN Cliente c ON p.id_cliente = c.id_cliente
-  JOIN Servico s ON p.id_servico = s.id_servico
-  WHERE p.status <> 'Concluída';
+
+CREATE INDEX IF NOT EXISTS idx_servicos_centro_categoria
+  ON servicos_acoes(id_centro, categoria, ativo);
+CREATE INDEX IF NOT EXISTS idx_atendimentos_usuario_historico
+  ON atendimentos(id_usuario, data_solicitacao DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_atendimento_ativo_usuario_servico
+  ON atendimentos(id_usuario, id_servico)
+  WHERE status IN ('Solicitado','Confirmado');
+
+CREATE VIEW IF NOT EXISTS vw_acoes_com_vagas AS
+  SELECT s.id_servico, s.nome AS servico, s.categoria, s.vagas_disponiveis,
+         c.nome AS centro, c.bairro
+  FROM servicos_acoes s
+  JOIN centros_apoio c ON c.id_centro = s.id_centro
+  WHERE s.ativo = 1 AND c.ativo = 1 AND s.vagas_disponiveis > 0;
