@@ -7,7 +7,7 @@ import urllib.request
 from flask import Blueprint, jsonify
 
 from app.admin import visible_clients
-from app.auth import current_user, login_required, require_roles
+from app.auth import login_required, require_roles
 from app.db import get_db, rows
 from app.projetos import list_projects
 from app.validation import json_object, text

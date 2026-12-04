@@ -41,8 +41,8 @@ def create_app():
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Content-Security-Policy"] = (
-            "default-src 'self'; script-src 'self' 'unsafe-inline'; "
-            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+            "default-src 'self'; script-src 'self'; "
+            "style-src 'self' https://fonts.googleapis.com; "
             "font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; "
             "connect-src 'self' https://api.anthropic.com; base-uri 'self'; frame-ancestors 'none'"
         )
@@ -72,7 +72,7 @@ def create_app():
             return jsonify(status="ok", database="ok")
         except Exception:
             current_app.logger.exception("Verificação de saúde do banco falhou")
-            return jsonify(status="error", database="error"), 503
+            return jsonify(erro="Banco de dados indisponível."), 503
 
     @application.get("/api/csrf")
     def csrf_token():
@@ -85,5 +85,7 @@ def create_app():
 
 def __getattr__(name):
     if name == "app":
-        return create_app()
+        global app
+        app = create_app()
+        return app
     raise AttributeError("module %r has no attribute %r" % (__name__, name))

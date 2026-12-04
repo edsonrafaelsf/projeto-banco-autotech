@@ -1,4 +1,5 @@
 import os
+import secrets
 
 
 def load_config():
@@ -8,7 +9,7 @@ def load_config():
         raise RuntimeError("AUTOTECH_SECRET é obrigatório quando AUTOTECH_ENV=production.")
     base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     return {
-        "SECRET_KEY": secret or "chave-local-apenas-para-desenvolvimento",
+        "SECRET_KEY": secret or secrets.token_hex(32),
         "DATABASE": os.environ.get("AUTOTECH_DB", os.path.join(base, "autotech.db")),
         "ENVIRONMENT": environment,
         "SESSION_COOKIE_HTTPONLY": True,
