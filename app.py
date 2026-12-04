@@ -14,13 +14,42 @@ app.secret_key = os.environ.get("AUTOTECH_SECRET", "troque-esta-chave")
 
 
 def init():
-    if os.path.exists(DB):
-        return
+    os.makedirs(os.path.dirname(DB) or ".", exist_ok=True)
     con = sqlite3.connect(DB)
-    for f in ("schema.sql", "seed.sql"):
-        con.executescript(open(os.path.join(BASE, f), encoding="utf-8").read())
-    con.commit()
-    con.close()
+    con.execute("PRAGMA foreign_keys = ON")
+    try:
+        tables = {r[0] for r in con.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"
+        )}
+        is_new = not tables
+        if "schema_version" not in tables and not is_new:
+            con.execute("BEGIN IMMEDIATE")
+            con.execute("CREATE TABLE schema_version (version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)")
+            con.execute("INSERT INTO schema_version (version) VALUES (1)")
+            con.commit()
+        migrations_dir = os.path.join(BASE, "migrations")
+        for filename in sorted(os.listdir(migrations_dir)):
+            match = re.match(r"^(\d{3})_.*\.sql$", filename)
+            if not match:
+                continue
+            version = int(match.group(1))
+            current = (con.execute("SELECT MAX(version) FROM schema_version").fetchone()[0] or 0
+                       if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='schema_version'").fetchone()
+                       else 0)
+            if version <= current:
+                continue
+            script = open(os.path.join(migrations_dir, filename), encoding="utf-8").read()
+            con.executescript("BEGIN IMMEDIATE;\n" + script +
+                              "\nINSERT INTO schema_version (version) VALUES (%d);\nCOMMIT;" % version)
+        if is_new:
+            seed = open(os.path.join(BASE, "seed.sql"), encoding="utf-8").read()
+            con.executescript("BEGIN IMMEDIATE;\n" + seed +
+                              "\nUPDATE Projeto SET data_atualizacao = COALESCE(data_atualizacao, CURRENT_TIMESTAMP);\nCOMMIT;")
+    except Exception:
+        con.rollback()
+        raise
+    finally:
+        con.close()
 
 
 def db():
@@ -149,8 +178,9 @@ def projetos():
                  JOIN Servico s ON p.id_servico=s.id_servico
                  JOIN Profissional f ON p.id_profissional=f.id_profissional ORDER BY p.id_projeto""")
     for p in ps:
-        p["componentes"] = rows("""SELECT k.id_componente, k.nome, pc.quantidade FROM ProjetoComponente pc
+        p["componentes"] = rows("""SELECT k.id_componente, k.nome, k.preco, pc.quantidade FROM ProjetoComponente pc
                                    JOIN Componente k ON pc.id_componente=k.id_componente WHERE pc.id_projeto=?""", (p["id_projeto"],))
+        p["custo_estimado"] = sum(k["quantidade"] * k["preco"] for k in p["componentes"])
         p["historico"] = rows("SELECT status,data_hora,autor FROM StatusHistorico WHERE id_projeto=? ORDER BY id_historico", (p["id_projeto"],))
     return ps
 
@@ -170,14 +200,21 @@ def criar():
         return jsonify(erro="Descreva o pedido."), 400
     con = db()
     try:
+        con.execute("BEGIN IMMEDIATE")
         cur = con.execute("INSERT INTO Projeto (descricao,prioridade,id_cliente,id_servico,id_profissional) VALUES (?,?,?,?,?)",
                           (desc, d.get("prioridade") or "Média", d["id_cliente"], d["id_servico"], d["id_profissional"]))
         pid = cur.lastrowid
         for k in set(d.get("componentes") or []):
             con.execute("INSERT INTO ProjetoComponente (id_projeto,id_componente,quantidade) VALUES (?,?,1)", (pid, k))
-            con.execute("UPDATE Componente SET estoque = estoque - 1 WHERE id_componente=?", (k,))
+            updated = con.execute("UPDATE Componente SET estoque = estoque - 1 WHERE id_componente=? AND estoque >= 1", (k,))
+            if updated.rowcount != 1:
+                raise ValueError("Estoque insuficiente para um dos componentes.")
+        con.execute("UPDATE Projeto SET data_atualizacao=CURRENT_TIMESTAMP WHERE id_projeto=?", (pid,))
         con.execute("INSERT INTO StatusHistorico (id_projeto,status,autor) VALUES (?,?,?)", (pid, "Aberta", autor()))
         con.commit()
+    except ValueError as exc:
+        con.rollback()
+        return jsonify(erro=str(exc)), 409
     except (sqlite3.IntegrityError, KeyError):
         con.rollback()
         return jsonify(erro="Não foi possível criar o projeto. Confira os dados e o estoque."), 400
@@ -196,9 +233,46 @@ def avancar(pid):
         return jsonify(erro="O projeto já está concluído."), 400
     novo = STATUS[i + 1]
     con.execute("UPDATE Projeto SET status=? WHERE id_projeto=?", (novo, pid))
+    con.execute("UPDATE Projeto SET data_atualizacao=CURRENT_TIMESTAMP WHERE id_projeto=?", (pid,))
     con.execute("INSERT INTO StatusHistorico (id_projeto,status,autor) VALUES (?,?,?)", (pid, novo, autor()))
     con.commit()
     return jsonify(status=novo)
+
+
+@app.post("/api/componentes/<int:cid>/repor")
+@auth
+def repor_componente(cid):
+    me = db().execute("SELECT perfil FROM Usuario WHERE id_usuario=?", (session["uid"],)).fetchone()
+    if not me or me["perfil"] not in ("Admin", "Profissional"):
+        return jsonify(erro="Somente Admin ou Profissional pode repor estoque."), 403
+    d = request.get_json(silent=True)
+    quantidade = d.get("quantidade") if isinstance(d, dict) else None
+    if not isinstance(quantidade, int) or isinstance(quantidade, bool) or quantidade <= 0:
+        return jsonify(erro="A quantidade para reposição deve ser um inteiro maior que zero."), 400
+    cur = db().execute("UPDATE Componente SET estoque=estoque+? WHERE id_componente=?", (quantidade, cid))
+    if not cur.rowcount:
+        db().rollback()
+        return jsonify(erro="Componente não encontrado."), 404
+    db().commit()
+    return jsonify(ok=True, estoque=db().execute("SELECT estoque FROM Componente WHERE id_componente=?", (cid,)).fetchone()[0])
+
+
+@app.get("/api/admin/backup")
+@auth
+def backup():
+    me = db().execute("SELECT perfil FROM Usuario WHERE id_usuario=?", (session["uid"],)).fetchone()
+    if not me or me["perfil"] != "Admin":
+        return jsonify(erro="Somente Admin pode baixar o backup."), 403
+    data = {}
+    tables = db().execute(
+        "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+    ).fetchall()
+    for (name,) in tables:
+        columns = [r["name"] for r in db().execute('PRAGMA table_info("%s")' % name) if r["name"] != "senha_hash"]
+        if columns:
+            quoted_columns = ",".join('"%s"' % c for c in columns)
+            data[name] = rows('SELECT %s FROM "%s"' % (quoted_columns, name))
+    return jsonify(data)
 
 
 # ---------- cérebro: notas, grafo e perguntas ----------

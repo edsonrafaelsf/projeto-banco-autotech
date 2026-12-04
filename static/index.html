@@ -147,7 +147,7 @@ const opt=(x,id)=>'<option value="'+x[id]+'">'+esc(x.nome)+"</option>";
 async function atualizar(){D=await api("/api/dados");
 $("fc").innerHTML=D.clientes.map(x=>opt(x,"id_cliente")).join("");$("fv").innerHTML=D.servicos.map(x=>opt(x,"id_servico")).join("");$("ft").innerHTML=D.profissionais.map(x=>opt(x,"id_profissional")).join("");
 PS=await api("/api/projetos");const n={};PS.forEach(p=>n[p.status]=(n[p.status]||0)+1);
-$("t1").textContent=n["Aberta"]||0;$("t2").textContent=n["Em andamento"]||0;$("t3").textContent=n["Concluída"]||0;$("t4").textContent=D.componentes.filter(c=>c.estoque<5).length;
+$("t1").textContent=n["Aberta"]||0;$("t2").textContent=n["Em andamento"]||0;$("t3").textContent=n["Concluída"]||0;$("t4").textContent=D.componentes.filter(c=>c.estoque<c.estoque_minimo).length;
 $("list").innerHTML=PS.slice().reverse().map(p=>'<div class="card"><div class="row"><strong>Projeto #'+p.id_projeto+' · '+esc(p.servico)+'</strong><span class="badge '+p.status.replace(" ","_")+'">'+p.status+'</span></div><div class="mu">Cliente: '+esc(p.cliente)+' · Profissional: '+esc(p.profissional)+' · Prioridade: '+p.prioridade+'</div><div>'+esc(p.descricao)+'</div>'
 +(p.componentes.length?'<div class="mu">Componentes: '+p.componentes.map(c=>c.quantidade+"× "+esc(c.nome)).join(", ")+'</div>':"")
 +'<div class="mu">Histórico: '+p.historico.map(h=>esc(h.status)+" ("+esc(h.data_hora.slice(0,10))+")").join(" → ")+'</div>'
