@@ -91,9 +91,8 @@ h2 { margin-bottom: 0; font-size: 1.12rem; font-weight: 600; }
 .eyebrow { margin-bottom: var(--space-1); }
 
 .login-shell { position: relative; display: grid; min-height: 100vh; place-items: center; overflow: hidden; padding: 28px 16px; background: #193958; }
-.login-art { position: absolute; inset: 0; }
+.login-art { position: absolute; inset: 0; background: url("/static/img/login-wallpaper.svg") center / cover no-repeat; }
 .login-art::after { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg, rgba(15, 35, 67, .5), rgba(20, 72, 99, .32)); }
-.login-art svg { width: 100%; height: 100%; }
 .login-card { position: relative; z-index: 1; width: min(100%, 430px); padding: 34px; border: 1px solid rgba(255,255,255,.25); border-radius: var(--radius-lg); background: rgba(15, 36, 64, .88); color: #fff; box-shadow: 0 24px 70px rgba(0,0,0,.24); backdrop-filter: blur(12px); }
 .login-card h1 { margin: 10px 0; font-size: 1.8rem; line-height: 1.17; }
 .login-card .muted { color: #dbe8f6; }
