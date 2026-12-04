@@ -1,182 +1,161 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AutoTech</title>
-<style>
-:root{--bg:#eaf2fa;--bgi:linear-gradient(160deg,#d9e9f8,#f6f9fd);--card:rgba(255,255,255,.72);--tx:#1d2a44;--mu:#5a6a85;--ac:#294172;--btn:#3c6eb4;--fk:#2f78b7;--bd:rgba(41,65,114,.18);--ok:#2f7d32;--wa:#9a5b00;--er:#c0392b;--code:rgba(41,65,114,.08);
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a30;--bgi:linear-gradient(160deg,#16294f,#0b1424);--card:rgba(41,65,114,.45);--tx:#eaf1fa;--mu:#a9bbd6;--ac:#7fbfee;--btn:#3c6eb4;--fk:#8cc8f2;--bd:rgba(255,255,255,.16);--ok:#7ee08a;--wa:#ffc266;--er:#ff9a94;--code:rgba(0,0,0,.28)}}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);background-image:var(--bgi);background-attachment:fixed;min-height:100vh;color:var(--tx);font:16px/1.45 "Red Hat Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:14px;max-width:760px;margin-inline:auto}
-h1{font-size:1.35rem;margin:4px 0}h2{font-size:1.05rem;margin:18px 0 8px}
-.sub{color:var(--mu);font-size:.9rem;margin:0 0 12px}
-nav{display:flex;gap:6px;margin:10px 0}
-nav button{flex:1;padding:10px 2px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;font-size:.78rem}
-nav button.on{background:var(--btn);color:#fff;border-color:var(--btn)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:10px 0;box-shadow:0 4px 18px rgba(41,65,114,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.row{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
-.badge{font-size:.75rem;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
-.Aberta{color:var(--er)}.Em_andamento{color:var(--wa)}.Concluída{color:var(--ok)}
-.mu{color:var(--mu);font-size:.88rem}
-label{display:block;font-size:.85rem;color:var(--mu);margin-top:8px}
-select,input,textarea,button.p{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
-button.p{background:var(--btn);color:#fff;border:0;margin-top:10px}
-button.s{margin-top:8px;padding:6px 10px;border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:8px;font:inherit;font-size:.85rem}
-.ia{margin-top:8px;padding:8px;border-left:3px solid var(--ac);background:var(--code);border-radius:6px;font-size:.88rem}
-.sc{overflow-x:auto}
-.hero{position:relative;overflow:hidden;color:#fff;border-radius:22px;padding:22px 16px;margin:6px 0 12px;background:radial-gradient(circle at 88% 10%,rgba(81,162,218,.65),transparent 45%),radial-gradient(circle at 8% 100%,rgba(81,162,218,.4),transparent 50%),linear-gradient(135deg,#294172,#3c6eb4)}
-.hero h1{font-size:2rem;margin:4px 0;color:#fff}
-.hero p{margin:0 0 14px;opacity:.95}
-.logo{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.feat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:10px 6px;font-size:.76rem;text-align:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.feat b{display:block;font-size:1.5rem;margin-bottom:2px}
-.brand{font-weight:700;font-size:1.15rem;color:var(--ac)}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
-.tile{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 2px;text-align:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.tile b{display:block;font-size:1.5rem;color:var(--ac)}
-.tile span{font-size:.68rem;color:var(--mu)}
-ol.st{margin:8px 0 0;padding-left:20px}ol.st li{margin:4px 0}.ia:empty{display:none}
-pre{background:var(--code);padding:10px;border-radius:8px;overflow-x:auto;font-size:.8rem;margin:6px 0}
-table{border-collapse:collapse;width:100%;font-size:.85rem}th,td{border:1px solid var(--bd);padding:5px 8px;text-align:left;white-space:nowrap}th{background:var(--code)}
-.pk{color:var(--wa);font-weight:700}.fk{color:var(--fk);font-weight:700}
-.hide{display:none}
-
-.tabs{display:flex;gap:6px;margin:10px 0}.tabs button{flex:1}
-#bg{position:fixed;inset:0;z-index:-1;overflow:hidden}#bg svg{width:100%;height:100%;display:block}
-.lg{max-width:350px;margin:6vh auto 0;color:#fff;text-align:center;padding-bottom:40px}
-.lg-logo{margin-bottom:14px}.lg-logo .logo{margin:0 auto 8px}
-.lg-name{font-size:2rem;font-weight:300;letter-spacing:.5px}.lg-name b{font-weight:700}
-.lg-tag{font-size:.85rem;opacity:.9}
-.lg-box{background:rgba(0,40,70,.55);border-radius:4px;padding:14px 18px;text-align:left;margin:18px 0 8px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.lg-box span{display:block;font-size:.85rem}.lg-box b{color:#b4f04a;font-weight:500;letter-spacing:.5px}
-.lg-msg{color:#ffe08a;font-size:.85rem;min-height:1.2em;margin:6px 0}
-.lg label{display:block;text-align:left;color:#7ef0d4;font-size:.8rem;margin-top:16px}
-.lg input,.lg select{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.75);border-radius:0;color:#fff;padding:10px 2px;width:100%}
-.lg input::placeholder{color:rgba(255,255,255,.65)}.lg select option{color:#14202b}
-.lg input:focus,.lg select:focus{outline:0;border-bottom-color:#7ef0d4}
-.lg-f{position:relative}.lg-f button{position:absolute;right:0;top:6px;background:none;border:0;color:#fff;padding:4px;cursor:pointer}
-.lg-btn{width:100%;margin-top:22px;padding:12px;border:0;border-radius:99px;background:#2e7d32;color:#fff;font:inherit;font-weight:600;cursor:pointer}
-.lg-link{display:block;margin:10px auto 0;background:none;border:0;color:#fff;text-decoration:underline;font:inherit;font-size:.85rem;cursor:pointer}
-.lg-acc{display:block;width:100%;text-align:left;margin-top:8px;padding:12px 14px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font:inherit;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.lg-tabs{display:flex;gap:6px;margin:12px 0 0}.lg-tabs button{flex:1;padding:10px;border:0;border-bottom:2px solid rgba(255,255,255,.35);background:none;color:#fff;font:inherit;cursor:pointer}.lg-tabs button.on{border-bottom-color:#7ef0d4;font-weight:700}
-.lg .hide{display:none}.lg-ver{margin-top:28px;font-size:.72rem;opacity:.8}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>AutoTech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/app.css">
+  <script type="module" src="/static/js/main.js"></script>
 </head>
 <body>
-<div id="gate" class="hide">
-<div id="bg"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2a55"/><stop offset=".5" stop-color="#0f5b8f"/><stop offset="1" stop-color="#0fa3a6"/></linearGradient></defs><rect width="1600" height="900" fill="url(#wg)"/><g stroke="#fff" stroke-opacity=".15" stroke-width="1.5"><line x1="180" y1="120" x2="340" y2="200"/><line x1="340" y1="200" x2="520" y2="110"/><line x1="520" y1="110" x2="700" y2="230"/><line x1="700" y1="230" x2="880" y2="130"/><line x1="880" y1="130" x2="1060" y2="210"/><line x1="1060" y1="210" x2="1240" y2="120"/><line x1="1240" y1="120" x2="1420" y2="200"/><line x1="1420" y1="200" x2="1500" y2="90"/><line x1="340" y1="200" x2="260" y2="330"/><line x1="700" y1="230" x2="620" y2="360"/><line x1="1060" y1="210" x2="980" y2="340"/><line x1="1420" y1="200" x2="1340" y2="350"/><line x1="180" y1="120" x2="120" y2="260"/><line x1="120" y1="260" x2="260" y2="330"/><line x1="260" y1="330" x2="620" y2="360"/><line x1="620" y1="360" x2="980" y2="340"/><line x1="980" y1="340" x2="1340" y2="350"/><line x1="520" y1="110" x2="880" y2="130"/><line x1="1240" y1="120" x2="1500" y2="90"/></g><g fill="#fff" fill-opacity=".32"><circle cx="180" cy="120" r="5"/><circle cx="340" cy="200" r="5"/><circle cx="520" cy="110" r="5"/><circle cx="700" cy="230" r="5"/><circle cx="880" cy="130" r="5"/><circle cx="1060" cy="210" r="5"/><circle cx="1240" cy="120" r="5"/><circle cx="1420" cy="200" r="5"/><circle cx="1500" cy="90" r="5"/><circle cx="260" cy="330" r="5"/><circle cx="620" cy="360" r="5"/><circle cx="980" cy="340" r="5"/><circle cx="1340" cy="350" r="5"/><circle cx="120" cy="260" r="5"/></g><g fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="2.5" stroke-linecap="round"><g transform="translate(340 150) scale(1.4)"><circle cy="-6" r="13"/><path d="M-6 9h12M-4 14h8"/></g><g transform="translate(180 70) scale(1.4)"><circle r="12"/><circle r="20" stroke-dasharray="6 5" stroke-width="7"/></g><g transform="translate(250 290) scale(1.4)"><rect x="-18" y="-10" width="36" height="22" rx="4"/><circle r="6"/><path d="M18 -4l10 -6v20l-10 -6"/></g><g transform="translate(1240 70) scale(1.4)"><rect x="-12" y="-12" width="24" height="24" rx="3"/><path d="M-6 -12v-6M0 -12v-6M6 -12v-6M-6 12v6M0 12v6M6 12v6M-12 -6h-6M-12 0h-6M-12 6h-6M12 -6h6M12 0h6M12 6h6"/></g><g transform="translate(1350 300) scale(1.4)"><path d="M-18 -4a26 26 0 0 1 36 0M-11 3a16 16 0 0 1 22 0M-5 10a7 7 0 0 1 10 0"/><circle cy="16" r="2.5"/></g><g transform="translate(1060 160) scale(1.4)"><circle r="12"/><circle r="20" stroke-dasharray="6 5" stroke-width="7"/></g><g transform="translate(1480 140) scale(1.4)"><circle cy="-6" r="13"/><path d="M-6 9h12M-4 14h8"/></g><g transform="translate(520 60) scale(1.4)"><path d="M-18 -4a26 26 0 0 1 36 0M-11 3a16 16 0 0 1 22 0M-5 10a7 7 0 0 1 10 0"/><circle cy="16" r="2.5"/></g></g><g fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"><path d="M0 770H1600" stroke-width="5"/><path d="M430 770V530M1170 770V530M410 590h40M1150 590h40"/><path d="M0 760Q215 600 430 540Q800 930 1170 540Q1385 600 1600 760"/><path d="M490 598V770M530 631V770M570 659V770M610 683V770M650 702V770M690 717V770M730 728V770M770 733V770M810 734V770M850 731V770M890 723V770M930 710V770M970 693V770M1010 672V770M1050 645V770M1090 615V770" stroke-opacity=".14"/></g><g fill="#fff" fill-opacity=".07"><rect x="-10" y="651" width="76" height="249"/><rect x="69" y="643" width="87" height="257"/><rect x="166" y="570" width="110" height="330"/><rect x="280" y="647" width="72" height="253"/><rect x="354" y="699" width="66" height="201"/><rect x="427" y="721" width="83" height="179"/><rect x="520" y="663" width="100" height="237"/><rect x="630" y="702" width="103" height="198"/><rect x="736" y="723" width="90" height="177"/><rect x="828" y="609" width="62" height="291"/><rect x="900" y="627" width="96" height="273"/><rect x="1000" y="703" width="72" height="197"/><rect x="1075" y="706" width="73" height="194"/><rect x="1152" y="578" width="78" height="322"/><rect x="1233" y="735" width="97" height="165"/><rect x="1334" y="632" width="103" height="268"/><rect x="1440" y="726" width="108" height="174"/><rect x="1555" y="631" width="85" height="269"/></g><g fill="#05233f" fill-opacity=".4"><rect x="-10" y="740" width="76" height="160"/><rect x="74" y="782" width="80" height="118"/><rect x="161" y="818" width="84" height="82"/><rect x="253" y="805" width="44" height="95"/><rect x="307" y="805" width="80" height="95"/><rect x="397" y="755" width="62" height="145"/><rect x="465" y="819" width="59" height="81"/><rect x="529" y="739" width="47" height="161"/><rect x="580" y="798" width="62" height="102"/><rect x="647" y="820" width="87" height="80"/><rect x="739" y="722" width="72" height="178"/><rect x="819" y="706" width="80" height="194"/><rect x="905" y="752" width="72" height="148"/><rect x="981" y="808" width="55" height="92"/><rect x="1039" y="752" width="81" height="148"/><rect x="1130" y="812" width="90" height="88"/><rect x="1224" y="778" width="64" height="122"/><rect x="1293" y="739" width="55" height="161"/><rect x="1358" y="708" width="79" height="192"/><rect x="1444" y="767" width="72" height="133"/><rect x="1520" y="809" width="52" height="91"/><rect x="1577" y="781" width="70" height="119"/></g><g fill="#fff" fill-opacity=".17"><rect x="30" y="752" width="6" height="8"/><rect x="30" y="774" width="6" height="8"/><rect x="-2" y="818" width="6" height="8"/><rect x="14" y="818" width="6" height="8"/><rect x="-2" y="840" width="6" height="8"/><rect x="130" y="794" width="6" height="8"/><rect x="82" y="882" width="6" height="8"/><rect x="130" y="882" width="6" height="8"/><rect x="169" y="830" width="6" height="8"/><rect x="217" y="830" width="6" height="8"/><rect x="185" y="896" width="6" height="8"/><rect x="169" y="918" width="6" height="8"/><rect x="201" y="918" width="6" height="8"/><rect x="217" y="918" width="6" height="8"/><rect x="261" y="817" width="6" height="8"/><rect x="261" y="839" width="6" height="8"/><rect x="347" y="817" width="6" height="8"/><rect x="331" y="839" width="6" height="8"/><rect x="363" y="839" width="6" height="8"/><rect x="331" y="861" width="6" height="8"/><rect x="315" y="883" width="6" height="8"/><rect x="347" y="905" width="6" height="8"/><rect x="405" y="767" width="6" height="8"/><rect x="405" y="811" width="6" height="8"/><rect x="421" y="811" width="6" height="8"/><rect x="437" y="833" width="6" height="8"/><rect x="421" y="855" width="6" height="8"/><rect x="489" y="897" width="6" height="8"/><rect x="553" y="751" width="6" height="8"/><rect x="553" y="795" width="6" height="8"/><rect x="588" y="810" width="6" height="8"/><rect x="604" y="810" width="6" height="8"/><rect x="588" y="854" width="6" height="8"/><rect x="588" y="898" width="6" height="8"/><rect x="604" y="898" width="6" height="8"/><rect x="671" y="832" width="6" height="8"/><rect x="687" y="832" width="6" height="8"/><rect x="703" y="832" width="6" height="8"/><rect x="655" y="854" width="6" height="8"/><rect x="671" y="854" width="6" height="8"/><rect x="687" y="854" width="6" height="8"/><rect x="671" y="876" width="6" height="8"/><rect x="687" y="876" width="6" height="8"/><rect x="687" y="898" width="6" height="8"/><rect x="655" y="920" width="6" height="8"/><rect x="779" y="734" width="6" height="8"/><rect x="747" y="756" width="6" height="8"/><rect x="747" y="778" width="6" height="8"/><rect x="747" y="800" width="6" height="8"/><rect x="763" y="822" width="6" height="8"/><rect x="875" y="718" width="6" height="8"/><rect x="827" y="740" width="6" height="8"/><rect x="859" y="762" width="6" height="8"/><rect x="827" y="784" width="6" height="8"/><rect x="859" y="784" width="6" height="8"/><rect x="827" y="806" width="6" height="8"/><rect x="929" y="764" width="6" height="8"/><rect x="945" y="786" width="6" height="8"/><rect x="929" y="808" width="6" height="8"/><rect x="945" y="852" width="6" height="8"/><rect x="989" y="842" width="6" height="8"/><rect x="1005" y="842" width="6" height="8"/><rect x="1063" y="764" width="6" height="8"/><rect x="1079" y="764" width="6" height="8"/><rect x="1063" y="786" width="6" height="8"/><rect x="1095" y="786" width="6" height="8"/><rect x="1079" y="808" width="6" height="8"/><rect x="1095" y="808" width="6" height="8"/><rect x="1047" y="852" width="6" height="8"/><rect x="1138" y="912" width="6" height="8"/><rect x="1264" y="790" width="6" height="8"/><rect x="1232" y="834" width="6" height="8"/><rect x="1248" y="834" width="6" height="8"/><rect x="1264" y="856" width="6" height="8"/><rect x="1264" y="878" width="6" height="8"/><rect x="1301" y="751" width="6" height="8"/><rect x="1317" y="751" width="6" height="8"/><rect x="1301" y="795" width="6" height="8"/><rect x="1317" y="795" width="6" height="8"/><rect x="1301" y="817" width="6" height="8"/><rect x="1317" y="817" width="6" height="8"/><rect x="1317" y="839" width="6" height="8"/><rect x="1398" y="742" width="6" height="8"/><rect x="1382" y="764" width="6" height="8"/><rect x="1398" y="764" width="6" height="8"/><rect x="1366" y="808" width="6" height="8"/><rect x="1484" y="779" width="6" height="8"/><rect x="1452" y="801" width="6" height="8"/><rect x="1468" y="801" width="6" height="8"/><rect x="1484" y="801" width="6" height="8"/><rect x="1468" y="845" width="6" height="8"/><rect x="1452" y="867" width="6" height="8"/><rect x="1484" y="867" width="6" height="8"/><rect x="1544" y="865" width="6" height="8"/><rect x="1544" y="909" width="6" height="8"/><rect x="1601" y="793" width="6" height="8"/><rect x="1585" y="815" width="6" height="8"/><rect x="1585" y="837" width="6" height="8"/><rect x="1617" y="837" width="6" height="8"/><rect x="1585" y="859" width="6" height="8"/><rect x="1601" y="859" width="6" height="8"/><rect x="1617" y="859" width="6" height="8"/></g><g transform="translate(800 900)"><rect x="-48" y="-96" width="96" height="96" fill="#05233f" fill-opacity=".7"/><path d="M-64 -96L0 -150L64 -96Z" fill="#05233f" fill-opacity=".7"/><rect x="-12" y="-52" width="24" height="52" fill="#fff" fill-opacity=".18"/><rect x="-36" y="-80" width="16" height="16" fill="#fff" fill-opacity=".3"/><rect x="20" y="-80" width="16" height="16" fill="#fff" fill-opacity=".3"/><g fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"><path d="M-20 -168a28 28 0 0 1 40 0M-12 -160a17 17 0 0 1 24 0"/></g><circle cy="-152" r="3" fill="#fff" fill-opacity=".7"/></g></svg></div>
-<div class="lg">
-<div class="lg-logo"><div class="logo">🤖</div><div class="lg-name">Auto<b>Tech</b></div><div class="lg-tag">A ponte entre quem precisa e quem faz</div></div>
-<div class="lg-box"><span>Bem-vindo ao AutoTech</span><b>Entre ou crie sua conta</b></div>
-<div class="lg-tabs"><button id="tl" class="on">Entrar</button><button id="tc">Cadastrar</button></div>
-<div id="gcad" class="hide"><label>Nome completo</label><input id="gn" maxlength="60">
-<label>Perfil</label><select id="gp"><option>Cliente</option><option>Profissional</option></select></div>
-<label>E-mail</label><input id="ge" type="email" autocomplete="username">
-<label>Senha (mínimo 6 caracteres)</label><div class="lg-f"><input id="gs" type="password" autocomplete="current-password"><button type="button" id="geye" aria-label="Mostrar senha"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
-<button class="lg-btn" id="gbtn">Entrar</button>
-<p class="lg-msg" id="gmsg"></p>
-<div class="lg-ver">AutoTech v1.0 · versão local</div>
-</div>
-</div>
+  <main id="gate" class="login-shell" hidden>
+    <div class="login-art" aria-hidden="true">
+      <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#142d54"/><stop offset="1" stop-color="#147c9b"/></linearGradient>
+          <linearGradient id="ground" x2="1"><stop stop-color="#294172"/><stop offset="1" stop-color="#3c6eb4"/></linearGradient>
+        </defs>
+        <path fill="url(#sky)" d="M0 0h1200v800H0z"/>
+        <g fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="2">
+          <path d="M70 90 220 170 355 86 510 190 660 95 830 176 975 80 1140 165M220 170l-70 170 210 36 150-186 150 178 170-192 145 185 165-196"/>
+          <path d="M0 620Q150 515 300 620t300 0 300 0 300 0v180H0z"/>
+          <path d="M0 680h1200M90 680V485h130v195m70 0V530h170v150m80 0V480h150v200m70 0V545h160v135m70 0V490h155v190"/>
+        </g>
+        <g fill="#fff" fill-opacity=".72">
+          <circle cx="70" cy="90" r="5"/><circle cx="220" cy="170" r="5"/><circle cx="355" cy="86" r="5"/>
+          <circle cx="510" cy="190" r="5"/><circle cx="660" cy="95" r="5"/><circle cx="830" cy="176" r="5"/>
+          <circle cx="975" cy="80" r="5"/><circle cx="1140" cy="165" r="5"/><circle cx="150" cy="340" r="5"/>
+          <circle cx="360" cy="376" r="5"/><circle cx="660" cy="368" r="5"/><circle cx="830" cy="176" r="5"/>
+        </g>
+        <path fill="url(#ground)" fill-opacity=".68" d="M0 690h1200v110H0z"/>
+      </svg>
+    </div>
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="login-brand"><span class="brand-mark" aria-hidden="true">A</span><span>Auto<b>Tech</b></span></div>
+      <p class="eyebrow">GESTÃO DE SERVIÇOS</p>
+      <h1 id="login-title">A ponte entre quem precisa e quem faz.</h1>
+      <p class="muted">Entre para acompanhar projetos, clientes e materiais.</p>
+      <div class="auth-tabs" role="tablist" aria-label="Acesso à conta">
+        <button id="login-tab" class="active" type="button" role="tab" aria-selected="true">Entrar</button>
+        <button id="register-tab" type="button" role="tab" aria-selected="false">Criar conta</button>
+      </div>
+      <form id="auth-form">
+        <div id="register-fields" hidden>
+          <label for="auth-name">Nome completo</label>
+          <input id="auth-name" name="name" autocomplete="name" maxlength="60">
+          <label for="auth-profile">Perfil</label>
+          <select id="auth-profile" name="profile"><option>Cliente</option><option>Profissional</option></select>
+        </div>
+        <label for="auth-email">E-mail</label>
+        <input id="auth-email" name="email" type="email" autocomplete="username" required>
+        <label for="auth-password">Senha <span id="password-hint" class="muted">(mínimo 8 caracteres)</span></label>
+        <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required>
+        <button id="auth-submit" class="button primary full" type="submit">Entrar</button>
+      </form>
+      <p id="auth-message" class="form-message" role="alert"></p>
+    </section>
+  </main>
 
-<div id="painel" class="hide">
-<div class="row"><div><div class="brand">🤖 AutoTech</div><div class="mu" id="hi"></div></div><button class="s" id="sair" style="margin-top:0">Sair</button></div>
-<nav>
-<button class="on" data-t="app">Painel</button>
-<button data-t="clientes">Clientes</button>
-<button data-t="cer">Cérebro</button>
-</nav>
-<section id="app">
-<div class="tiles"><div class="tile"><b id="t1">0</b><span>Abertos</span></div><div class="tile"><b id="t2">0</b><span>Em andamento</span></div><div class="tile"><b id="t3">0</b><span>Concluídos</span></div><div class="tile"><b id="t4">0</b><span>Estoque baixo</span></div></div>
-<div id="msg" class="mu"></div>
-<div class="card">
-<strong>Novo projeto</strong>
-<label>Cliente</label><select id="fc"></select>
-<label>Profissional</label><select id="ft"></select>
-<label>Pedido do cliente</label><textarea id="fd" rows="2" placeholder="Ex.: quero câmeras de segurança na minha loja"></textarea>
-<button class="s" id="an">🤖 Analisar com IA</button>
-<div id="ia" class="ia"></div>
-<label>Serviço</label><select id="fv"></select>
-<button class="p" id="add">Abrir projeto</button>
-</div>
-<h2>Projetos</h2>
-<div id="list"></div>
-</section>
-<section id="clientes" class="hide">
-<h2>Clientes</h2>
-<p class="mu">Acompanhe os clientes e os projetos relacionados a cada um.</p>
-<div class="card"><strong>Novo cliente</strong>
-<label for="cn">Nome</label><input id="cn" maxlength="100" autocomplete="name" required>
-<label for="ct">Telefone</label><input id="ct" maxlength="30" type="tel" autocomplete="tel">
-<button class="p" id="cadd">Cadastrar cliente</button><div id="cmsg" class="mu" role="status"></div>
-</div>
-<div id="clist"></div>
-</section>
-<section id="cer" class="hide">
-<p class="mu">Cérebro: um grafo de conhecimento, como no Obsidian, ligando clientes, serviços, projetos, materiais e notas. A IA consulta esse grafo antes de responder.</p>
-<div class="card"><div id="grafo"></div></div>
-<div class="card"><strong>Pergunte ao cérebro</strong>
-<textarea id="cq" rows="2" placeholder="Ex.: o que sabemos sobre a Padaria Sol?"></textarea>
-<button class="p" id="cask">Perguntar</button>
-<div id="cans" class="ia"></div></div>
-<div class="card"><strong>Nova nota</strong>
-<input id="nt" maxlength="80" placeholder="Título">
-<textarea id="nx" rows="3" placeholder="Use [[Nome]] para ligar a clientes, serviços, materiais ou profissionais"></textarea>
-<button class="p" id="nadd">Salvar nota</button></div>
-<h2>Notas</h2><div id="nlist"></div>
-</section>
-</div>
-<script>
-const $=i=>document.getElementById(i);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-async function api(u,m="GET",b){const headers={"Content-Type":"application/json"};if(m!=="GET"){const token=await fetch("/api/csrf").then(r=>r.json());headers["X-CSRF-Token"]=token.csrf_token}const r=await fetch(u,{method:m,headers,body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||"Erro inesperado");return j}
-let D={},SUG=null,MODO="login",DEST=new Set(),PS=[];
-const nomeS=id=>(D.servicos.find(x=>x.id_servico==id)||{}).nome,nomeM=id=>(D.componentes.find(x=>x.id_componente==id)||{}).nome;
-function modo(m){MODO=m;$("gcad").classList.toggle("hide",m!=="cad");$("gbtn").textContent=m==="cad"?"Cadastrar e entrar":"Entrar";$("tl").classList.toggle("on",m==="login");$("tc").classList.toggle("on",m==="cad");$("gmsg").textContent=""}
-$("geye").onclick=()=>{const i=$("gs");i.type=i.type==="password"?"text":"password"};
-$("tl").onclick=()=>modo("login");$("tc").onclick=()=>modo("cad");
-$("gbtn").onclick=async()=>{try{const b={email:$("ge").value,senha:$("gs").value};if(MODO==="cad"){b.nome=$("gn").value;b.perfil=$("gp").value}
-await api(MODO==="cad"?"/api/cadastro":"/api/login","POST",b);entrar(await api("/api/eu"))}catch(e){$("gmsg").textContent=e.message}};
-async function entrar(u){$("gate").classList.add("hide");$("painel").classList.remove("hide");$("hi").textContent="Olá, "+u.nome+" · "+u.perfil;await atualizar();notas()}
-$("sair").onclick=async()=>{await api("/api/logout","POST");location.reload()};
-const opt=(x,id)=>'<option value="'+x[id]+'">'+esc(x.nome)+"</option>";
-async function atualizar(){D=await api("/api/dados");
-$("fc").innerHTML=D.clientes.map(x=>opt(x,"id_cliente")).join("");$("fv").innerHTML=D.servicos.map(x=>opt(x,"id_servico")).join("");$("ft").innerHTML=D.profissionais.map(x=>opt(x,"id_profissional")).join("");
-PS=await api("/api/projetos");const n={};PS.forEach(p=>n[p.status]=(n[p.status]||0)+1);
-$("t1").textContent=n["Aberta"]||0;$("t2").textContent=n["Em andamento"]||0;$("t3").textContent=n["Concluída"]||0;$("t4").textContent=D.componentes.filter(c=>c.estoque<c.estoque_minimo).length;
-$("list").innerHTML=PS.slice().reverse().map(p=>'<div class="card"><div class="row"><strong>Projeto #'+p.id_projeto+' · '+esc(p.servico)+'</strong><span class="badge '+p.status.replace(" ","_")+'">'+p.status+'</span></div><div class="mu">Cliente: '+esc(p.cliente)+' · Profissional: '+esc(p.profissional)+' · Prioridade: '+p.prioridade+'</div><div>'+esc(p.descricao)+'</div>'
-+(p.componentes.length?'<div class="mu">Componentes: '+p.componentes.map(c=>c.quantidade+"× "+esc(c.nome)).join(", ")+'</div>':"")
-+'<div class="mu">Histórico: '+p.historico.map(h=>esc(h.status)+" ("+esc(h.data_hora.slice(0,10))+")").join(" → ")+'</div>'
-+(p.status!=="Concluída"?'<button class="s" data-id="'+p.id_projeto+'">Avançar status</button>':"")+'</div>').join("")||'<p class="mu">Nenhum projeto ainda.</p>';
-clientes();grafo()}
-function clientes(){$("clist").innerHTML=D.clientes.map(c=>{const ps=PS.filter(p=>p.id_cliente===c.id_cliente),abertos=ps.filter(p=>p.status==="Aberta"||p.status==="Em andamento").length;
-return'<div class="card"><div class="row"><strong>'+esc(c.nome)+'</strong><span class="badge">'+ps.length+' projeto(s)</span></div><div class="mu">'+(c.telefone?'Telefone: '+esc(c.telefone)+' · ':'')+abertos+' em aberto</div>'+
-(ps.length?'<div>'+ps.map(p=>'#'+p.id_projeto+' · '+esc(p.servico)+' — '+esc(p.status)).join('<br>')+'</div>':'<div class="mu">Nenhum projeto cadastrado.</div>')+'</div>'}).join("")||'<p class="mu">Nenhum cliente cadastrado.</p>'}
-$("cadd").onclick=async()=>{const nome=$("cn").value.trim(),telefone=$("ct").value.trim();$("cmsg").textContent="";
-try{await api("/api/clientes","POST",{nome,telefone});$("cn").value="";$("ct").value="";await atualizar();$("cmsg").textContent="Cliente cadastrado."}catch(e){$("cmsg").textContent=e.message}};
-$("an").onclick=async()=>{const t=$("fd").value.trim();if(!t){$("fd").focus();return}$("ia").textContent="Analisando…";
-try{SUG=await api("/api/analisar","POST",{texto:t});$("fv").value=SUG.servico;
-$("ia").textContent=(SUG.origem==="IA"?"🤖 IA: ":"🤖 Regras simples: ")+nomeS(SUG.servico)+" · prioridade "+SUG.prioridade+" · materiais: "+SUG.componentes.map(nomeM).join(", ")+". Resposta sugerida: "+(SUG.mensagem||"")}catch(e){$("ia").textContent=e.message}};
-$("add").onclick=async()=>{const d=$("fd").value.trim();if(!d){$("fd").focus();return}
-try{await api("/api/projetos","POST",{descricao:d,prioridade:SUG?SUG.prioridade:"Média",id_cliente:+$("fc").value,id_servico:+$("fv").value,id_profissional:+$("ft").value,componentes:SUG?SUG.componentes:[]});SUG=null;$("fd").value="";$("ia").textContent="";$("msg").textContent="";await atualizar()}catch(e){$("msg").textContent=e.message}};
-$("list").onclick=async ev=>{const id=ev.target.getAttribute("data-id");if(!id)return;try{await api("/api/projetos/"+id+"/avancar","POST");await atualizar()}catch(e){$("msg").textContent=e.message}};
-async function grafo(){const g=await api("/api/grafo"),W=400,P={};const mx=Math.max(...g.colunas.map(c=>c[1].length),1),H=50+mx*30;
-g.colunas.forEach((c,ci)=>{const st=(H-50)/Math.max(c[1].length,1);c[1].forEach((n,i)=>{P[n.k]={x:40+ci*80,y:40+i*st+st/2,n:n.n}})});
-let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Grafo de conhecimento">';
-g.arestas.forEach(([a,b])=>{const A=P[a],B=P[b];if(!A||!B)return;const h=DEST.has(a)&&DEST.has(b);s+='<line x1="'+A.x+'" y1="'+A.y+'" x2="'+B.x+'" y2="'+B.y+'" style="stroke:var(--ac);stroke-width:'+(h?2:1)+';opacity:'+(h?.9:.3)+'"/>'});
-g.colunas.forEach((c,ci)=>{s+='<text x="'+(40+ci*80)+'" y="14" text-anchor="middle" font-size="9.5" font-weight="700" style="fill:var(--tx)">'+c[0]+'</text>';c[1].forEach(n=>{const q=P[n.k],h=DEST.has(n.k);s+='<circle cx="'+q.x+'" cy="'+q.y+'" r="'+(h?8:5)+'" style="fill:'+(h?"var(--wa)":"var(--btn)")+'"/><text x="'+q.x+'" y="'+(q.y+15)+'" text-anchor="middle" font-size="8" style="fill:var(--mu)">'+esc(q.n.slice(0,12))+'</text>'})});
-$("grafo").innerHTML=s+"</svg>"}
-$("cask").onclick=async()=>{const q=$("cq").value.trim();if(!q){$("cq").focus();return}$("cans").textContent="Consultando o cérebro…";
-try{const r=await api("/api/perguntar","POST",{pergunta:q});DEST=new Set(r.destaque);await grafo();
-$("cans").textContent=r.resposta?"🧠 "+r.resposta:"🧠 IA indisponível (defina ANTHROPIC_API_KEY). O que o cérebro encontrou: "+r.contexto.join(" · ")}catch(e){$("cans").textContent=e.message}};
-async function notas(){const ns=await api("/api/notas");$("nlist").innerHTML=ns.slice().reverse().map(n=>'<div class="card"><strong>'+esc(n.titulo)+'</strong><div>'+esc(n.texto).replace(/\[\[([^\]]+)\]\]/g,'<b class="fk">$1</b>')+'</div><div class="mu">'+esc(n.autor||"")+'</div></div>').join("")||'<p class="mu">Nenhuma nota ainda.</p>'}
-$("nadd").onclick=async()=>{const t=$("nt").value.trim(),x=$("nx").value.trim();if(!t||!x)return;await api("/api/notas","POST",{titulo:t,texto:x});$("nt").value="";$("nx").value="";await notas();await grafo()};
-document.querySelector("#painel nav").onclick=ev=>{const t=ev.target.getAttribute("data-t");if(!t)return;["app","clientes","cer"].forEach(s=>$(s).classList.toggle("hide",s!==t));document.querySelectorAll("#painel nav button").forEach(b=>b.classList.toggle("on",b.getAttribute("data-t")===t))};
-(async()=>{const e=await api("/api/eu");if(e.logado)entrar(e);else $("gate").classList.remove("hide")})();
-</script>
+  <div id="application" class="app-shell" hidden>
+    <aside class="sidebar" aria-label="Navegação principal">
+      <a class="brand-link" href="#" data-view="dashboard"><span class="brand-mark">A</span><span>Auto<b>Tech</b></span></a>
+      <p class="nav-caption">WORKSPACE</p>
+      <nav id="primary-nav" class="primary-nav">
+        <button class="nav-item active" type="button" data-view="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="11" width="7" height="10" rx="1"/><rect x="3" y="14" width="8" height="7" rx="1"/></svg><span>Painel</span></button>
+        <button class="nav-item" type="button" data-view="projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="2"/><circle cx="16" cy="12" r="2"/></svg><span>Projetos</span></button>
+        <button class="nav-item" type="button" data-view="clients"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1"/></svg><span>Clientes</span></button>
+        <button class="nav-item" type="button" data-view="materials"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 8-4 8 4-8 4-8-4Zm0 5 8 4 8-4M4 17l8 4 8-4M12 11v10"/></svg><span>Materiais</span></button>
+        <button class="nav-item" type="button" data-view="brain"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m11 7-5 9m7-9 5 9M7 18h10"/></svg><span>Cérebro</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button id="theme-toggle" class="nav-item" type="button" aria-label="Alternar tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span>Tema</span></button>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div><p class="eyebrow">AUTOTECH / <span id="breadcrumb">PAINEL</span></p><h1 id="page-title">Painel</h1></div>
+        <div class="topbar-actions">
+          <button id="theme-toggle-mobile" class="button ghost theme-mobile" type="button" aria-label="Alternar tema"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+          <label class="search-box" for="global-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="global-search" type="search" placeholder="Buscar projetos..." aria-label="Buscar projetos"></label>
+          <details class="user-menu"><summary aria-label="Menu do usuário"><span id="user-initial" class="avatar">A</span><span id="user-name">Conta</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary><div class="user-menu-panel"><span id="user-role" class="muted"></span><button id="logout" class="button ghost full" type="button">Sair da conta</button></div></details>
+        </div>
+      </header>
+
+      <main id="content" class="content">
+        <section id="view-dashboard" class="view-section">
+          <div class="welcome-row"><div><p class="muted" id="welcome-text">Resumo da operação</p><h2>Visão geral</h2></div><button class="button primary" type="button" data-view="projects">Ver projetos</button></div>
+          <div id="kpis" class="kpi-grid" aria-live="polite"></div>
+          <div class="dashboard-grid">
+            <section class="panel"><div class="panel-heading"><div><p class="eyebrow">DISTRIBUIÇÃO</p><h2>Projetos por status</h2></div></div><div id="status-chart" class="chart-area"></div></section>
+            <section class="panel"><div class="panel-heading"><div><p class="eyebrow">ATIVIDADE RECENTE</p><h2>Linha do tempo</h2></div></div><div id="timeline" class="timeline"></div></section>
+          </div>
+        </section>
+
+        <section id="view-projects" class="view-section" hidden>
+          <div class="welcome-row"><div><p class="muted">Acompanhe prazos, responsáveis e materiais.</p><h2>Projetos</h2></div></div>
+          <section id="new-project-panel" class="panel form-panel" hidden>
+            <div class="panel-heading"><div><p class="eyebrow">OPERAÇÃO</p><h2>Novo projeto</h2></div></div>
+            <form id="project-form" class="form-grid">
+              <label>Cliente<select id="project-client" required></select></label>
+              <label>Profissional<select id="project-professional" required></select></label>
+              <label>Serviço<select id="project-service" required></select></label>
+              <label>Prioridade<select id="project-priority"><option>Média</option><option>Alta</option><option>Baixa</option></select></label>
+              <label>Prazo<input id="project-deadline" type="date"></label>
+              <label class="span-two">Pedido do cliente<textarea id="project-description" rows="3" maxlength="2000" required placeholder="Descreva o serviço solicitado"></textarea></label>
+              <div class="span-two"><button id="analyze-project" class="button secondary" type="button">Analisar pedido</button><p id="analysis-result" class="inline-message" aria-live="polite"></p></div>
+              <fieldset class="span-two"><legend>Materiais previstos</legend><div id="project-components" class="component-picker"></div></fieldset>
+              <div class="span-two"><button class="button primary" type="submit">Criar projeto</button></div>
+            </form>
+          </section>
+          <section class="panel">
+            <div class="filter-row">
+              <label>Status<select id="filter-status"><option value="">Todos</option><option>Aberta</option><option>Em andamento</option><option>Concluída</option></select></label>
+              <label>Cliente<select id="filter-client"><option value="">Todos</option></select></label>
+              <label>Profissional<select id="filter-professional"><option value="">Todos</option></select></label>
+              <label>Ordenar<select id="sort-projects"><option value="date">Mais recentes</option><option value="priority">Prioridade</option></select></label>
+            </div>
+            <div id="project-list" class="table-wrap" aria-live="polite"><div class="skeleton"></div><div class="skeleton"></div></div>
+          </section>
+        </section>
+
+        <section id="view-clients" class="view-section" hidden>
+          <div class="welcome-row"><div><p class="muted">Cadastros e projetos em aberto.</p><h2>Clientes</h2></div></div>
+          <section id="new-client-panel" class="panel form-panel" hidden>
+            <div class="panel-heading"><div><p class="eyebrow">CADASTRO</p><h2>Novo cliente</h2></div></div>
+            <form id="client-form" class="form-grid">
+              <label>Nome<input id="client-name" maxlength="100" autocomplete="name" required></label>
+              <label>Telefone<input id="client-phone" type="tel" maxlength="30" autocomplete="tel"></label>
+              <div class="span-two"><button class="button primary" type="submit">Cadastrar cliente</button></div>
+            </form>
+          </section>
+          <div id="client-list" class="client-grid"></div>
+        </section>
+
+        <section id="view-materials" class="view-section" hidden>
+          <div class="welcome-row"><div><p class="muted">Estoque disponível e limites de reposição.</p><h2>Materiais</h2></div></div>
+          <section class="panel"><div id="materials-list" class="table-wrap"></div></section>
+        </section>
+
+        <section id="view-brain" class="view-section" hidden>
+          <div class="welcome-row"><div><p class="muted">Conecte contexto, projetos e notas.</p><h2>Cérebro</h2></div></div>
+          <div class="dashboard-grid brain-grid">
+            <section class="panel"><div class="panel-heading"><div><p class="eyebrow">CONHECIMENTO</p><h2>Grafo de relações</h2></div></div><div id="knowledge-graph" class="graph-wrap"></div></section>
+            <div>
+              <section class="panel"><div class="panel-heading"><div><p class="eyebrow">ASSISTENTE</p><h2>Pergunte ao cérebro</h2></div></div><form id="question-form"><label for="question">Pergunta</label><textarea id="question" rows="3" maxlength="1000" placeholder="O que sabemos sobre este projeto?" required></textarea><button class="button primary" type="submit">Consultar</button></form><div id="answer" class="answer-box" aria-live="polite"></div></section>
+              <section class="panel"><div class="panel-heading"><div><p class="eyebrow">MEMÓRIA</p><h2>Nova nota</h2></div></div><form id="note-form"><label for="note-title">Título</label><input id="note-title" maxlength="80" required><label for="note-content">Conteúdo</label><textarea id="note-content" rows="3" maxlength="5000" placeholder="Use [[Nome]] para relacionar itens" required></textarea><button class="button secondary" type="submit">Salvar nota</button></form><div id="note-list" class="note-list"></div></section>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer class="mobile-nav" aria-label="Navegação móvel"></footer>
+    </div>
+  </div>
+  <aside id="project-drawer" class="drawer" aria-label="Detalhes do projeto" aria-hidden="true" hidden inert><button id="drawer-close" class="button ghost drawer-close" type="button" aria-label="Fechar detalhes">Fechar</button><div id="project-detail"></div></aside>
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
 </body>
 </html>
