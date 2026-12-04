@@ -133,7 +133,7 @@ table{border-collapse:collapse;width:100%;font-size:.85rem}th,td{border:1px soli
 <script>
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-async function api(u,m="GET",b){const r=await fetch(u,{method:m,headers:{"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||"Erro inesperado");return j}
+async function api(u,m="GET",b){const headers={"Content-Type":"application/json"};if(m!=="GET"){const token=await fetch("/api/csrf").then(r=>r.json());headers["X-CSRF-Token"]=token.csrf_token}const r=await fetch(u,{method:m,headers,body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erro||"Erro inesperado");return j}
 let D={},SUG=null,MODO="login",DEST=new Set(),PS=[];
 const nomeS=id=>(D.servicos.find(x=>x.id_servico==id)||{}).nome,nomeM=id=>(D.componentes.find(x=>x.id_componente==id)||{}).nome;
 function modo(m){MODO=m;$("gcad").classList.toggle("hide",m!=="cad");$("gbtn").textContent=m==="cad"?"Cadastrar e entrar":"Entrar";$("tl").classList.toggle("on",m==="login");$("tc").classList.toggle("on",m==="cad");$("gmsg").textContent=""}
