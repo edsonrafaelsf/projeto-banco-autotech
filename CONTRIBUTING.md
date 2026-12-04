@@ -17,7 +17,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 py -m pip install -r requirements.txt -r requirements-dev.txt
 ruff check .
-pytest -q
+py -m pytest -q
 py app.py
 ```
 
@@ -28,7 +28,7 @@ python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt -r requirements-dev.txt
 ruff check .
-pytest -q
+python -m pytest -q
 python app.py
 ```
 

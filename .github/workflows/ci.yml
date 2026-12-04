@@ -19,7 +19,7 @@ jobs:
       - name: Ruff
         run: ruff check .
       - name: Testes
-        run: pytest -q
+        run: python -m pytest -q
       - name: Smoke test Gunicorn
         run: |
           gunicorn app:app --workers 1 --bind 127.0.0.1:8000 &
