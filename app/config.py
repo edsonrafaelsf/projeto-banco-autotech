@@ -5,7 +5,7 @@ import secrets
 def load_config():
     environment = os.environ.get("AUTOTECH_ENV", "development")
     secret = os.environ.get("AUTOTECH_SECRET")
-    if environment == "production" and not secret:
+    if environment == "production" and (not secret or not secret.strip()):
         raise RuntimeError("AUTOTECH_SECRET é obrigatório quando AUTOTECH_ENV=production.")
     base = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     return {
