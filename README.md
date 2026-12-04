@@ -4,7 +4,7 @@ Ponte entre clientes e profissionais de qualquer serviço, com IA e um "cérebro
 Roda 100% na sua máquina: Python + Flask + SQLite. Não precisa instalar servidor de banco de dados.
 
 ## Requisitos
-- Python 3.10 ou superior (https://www.python.org/downloads/)
+- Python 3.12 (https://www.python.org/downloads/)
 - Um navegador (Chrome, Firefox, Edge)
 
 ## Como rodar
@@ -14,8 +14,8 @@ Roda 100% na sua máquina: Python + Flask + SQLite. Não precisa instalar servid
 Depois abra **http://127.0.0.1:5000** no navegador. Na primeira execução o banco `autotech.db` é criado
 com `schema.sql` (tabelas) e `seed.sql` (dados de exemplo).
 
-Manualmente no Windows: `py -m venv .venv`, ative com `.\.venv\Scripts\Activate.ps1` (PowerShell) ou `.\.venv\Scripts\activate.bat` (Prompt de Comando), instale com `pip install -r requirements.txt` e inicie com `python app.py`.
-No Linux/macOS, use `python3 -m venv .venv`, ative `.venv/bin/activate` e então instale as dependências e execute `python3 app.py`.
+Manualmente no Windows: `py -3.12 -m venv .venv`, ative com `.\.venv\Scripts\Activate.ps1` (PowerShell) ou `.\.venv\Scripts\activate.bat` (Prompt de Comando), instale com `py -m pip install -r requirements.txt` e inicie com `py app.py`.
+No Linux/macOS, use `python3.12 -m venv .venv`, ative `.venv/bin/activate` e então instale as dependências e execute `python app.py`.
 
 ## Primeiro acesso
 Clique em **Cadastrar**. O **primeiro usuário cadastrado vira Admin**; os seguintes escolhem Cliente ou Profissional.
@@ -26,7 +26,10 @@ Para usar IA de verdade, defina a chave antes de iniciar:
 - Windows (cmd): `set ANTHROPIC_API_KEY=sua-chave`
 - Linux/macOS: `export ANTHROPIC_API_KEY=sua-chave`
 
-Opcional: `AUTOTECH_MODELO` (modelo), `PORT` (porta), `AUTOTECH_SECRET` (chave das sessões; troque em uso real).
+Opcional: `AUTOTECH_MODELO` (modelo), `PORT` (porta), `AUTOTECH_SECRET` (chave das sessões). Em produção (`AUTOTECH_ENV=production`), `AUTOTECH_SECRET` é obrigatório.
+
+## Deploy no Render
+O repositório inclui `render.yaml` e `Procfile`. O Render instala `requirements.txt` e executa Gunicorn; `AUTOTECH_SECRET` é gerado pelo Render. Para produção, o backend também exige `AUTOTECH_ENV=production`.
 
 ## Demonstração pública no Netlify
 O arquivo `netlify.toml` configura a publicação estática da pasta `web`, e sua página inicial redireciona para `web/index-publico.html`. O Netlify pode publicar o repositório conectado ou receber a pasta `web` em um deploy manual.

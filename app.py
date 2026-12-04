@@ -8,6 +8,8 @@ BASE = os.path.dirname(os.path.abspath(__file__))
 DB = os.environ.get("AUTOTECH_DB", os.path.join(BASE, "autotech.db"))
 STATUS = ["Aberta", "Em andamento", "Concluída"]
 app = Flask(__name__, static_folder=os.path.join(BASE, "static"))
+if os.environ.get("AUTOTECH_ENV") == "production" and not os.environ.get("AUTOTECH_SECRET"):
+    raise RuntimeError("AUTOTECH_SECRET é obrigatório quando AUTOTECH_ENV=production.")
 app.secret_key = os.environ.get("AUTOTECH_SECRET", "troque-esta-chave")
 
 
@@ -122,6 +124,23 @@ def usuarios():
 def dados():
     return jsonify(clientes=rows("SELECT * FROM Cliente"), profissionais=rows("SELECT * FROM Profissional"),
                    servicos=rows("SELECT * FROM Servico"), componentes=rows("SELECT * FROM Componente"))
+
+
+@app.post("/api/clientes")
+@auth
+def criar_cliente():
+    d = request.get_json(silent=True)
+    if not isinstance(d, dict):
+        return jsonify(erro="Envie um objeto JSON válido."), 400
+    nome = (d.get("nome") or "").strip()
+    telefone = (d.get("telefone") or "").strip()
+    if len(nome) < 2 or len(nome) > 100:
+        return jsonify(erro="O nome deve ter entre 2 e 100 caracteres."), 400
+    if len(telefone) > 30 or (telefone and not re.fullmatch(r"[0-9+().\-\s]+", telefone)):
+        return jsonify(erro="Informe um telefone válido com até 30 caracteres."), 400
+    cur = db().execute("INSERT INTO Cliente (nome,telefone) VALUES (?,?)", (nome, telefone or None))
+    db().commit()
+    return jsonify(id_cliente=cur.lastrowid, nome=nome, telefone=telefone or None), 201
 
 
 def projetos():

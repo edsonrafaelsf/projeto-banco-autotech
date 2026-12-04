@@ -109,6 +109,11 @@ table{border-collapse:collapse;width:100%;font-size:.85rem}th,td{border:1px soli
 <section id="clientes" class="hide">
 <h2>Clientes</h2>
 <p class="mu">Acompanhe os clientes e os projetos relacionados a cada um.</p>
+<div class="card"><strong>Novo cliente</strong>
+<label for="cn">Nome</label><input id="cn" maxlength="100" autocomplete="name" required>
+<label for="ct">Telefone</label><input id="ct" maxlength="30" type="tel" autocomplete="tel">
+<button class="p" id="cadd">Cadastrar cliente</button><div id="cmsg" class="mu" role="status"></div>
+</div>
 <div id="clist"></div>
 </section>
 <section id="cer" class="hide">
@@ -148,9 +153,11 @@ $("list").innerHTML=PS.slice().reverse().map(p=>'<div class="card"><div class="r
 +'<div class="mu">Histórico: '+p.historico.map(h=>esc(h.status)+" ("+esc(h.data_hora.slice(0,10))+")").join(" → ")+'</div>'
 +(p.status!=="Concluída"?'<button class="s" data-id="'+p.id_projeto+'">Avançar status</button>':"")+'</div>').join("")||'<p class="mu">Nenhum projeto ainda.</p>';
 clientes();grafo()}
-function clientes(){$("clist").innerHTML=D.clientes.map(c=>{const ps=PS.filter(p=>p.id_cliente===c.id_cliente),abertos=ps.filter(p=>p.status!=="Concluída").length;
-return'<div class="card"><div class="row"><strong>'+esc(c.nome)+'</strong><span class="badge">'+ps.length+' projeto(s)</span></div><div class="mu">'+(c.telefone?'Telefone: '+esc(c.telefone)+' · ':'')+abertos+' em andamento</div>'+
+function clientes(){$("clist").innerHTML=D.clientes.map(c=>{const ps=PS.filter(p=>p.id_cliente===c.id_cliente),abertos=ps.filter(p=>p.status==="Aberta"||p.status==="Em andamento").length;
+return'<div class="card"><div class="row"><strong>'+esc(c.nome)+'</strong><span class="badge">'+ps.length+' projeto(s)</span></div><div class="mu">'+(c.telefone?'Telefone: '+esc(c.telefone)+' · ':'')+abertos+' em aberto</div>'+
 (ps.length?'<div>'+ps.map(p=>'#'+p.id_projeto+' · '+esc(p.servico)+' — '+esc(p.status)).join('<br>')+'</div>':'<div class="mu">Nenhum projeto cadastrado.</div>')+'</div>'}).join("")||'<p class="mu">Nenhum cliente cadastrado.</p>'}
+$("cadd").onclick=async()=>{const nome=$("cn").value.trim(),telefone=$("ct").value.trim();$("cmsg").textContent="";
+try{await api("/api/clientes","POST",{nome,telefone});$("cn").value="";$("ct").value="";await atualizar();$("cmsg").textContent="Cliente cadastrado."}catch(e){$("cmsg").textContent=e.message}};
 $("an").onclick=async()=>{const t=$("fd").value.trim();if(!t){$("fd").focus();return}$("ia").textContent="Analisando…";
 try{SUG=await api("/api/analisar","POST",{texto:t});$("fv").value=SUG.servico;
 $("ia").textContent=(SUG.origem==="IA"?"🤖 IA: ":"🤖 Regras simples: ")+nomeS(SUG.servico)+" · prioridade "+SUG.prioridade+" · materiais: "+SUG.componentes.map(nomeM).join(", ")+". Resposta sugerida: "+(SUG.mensagem||"")}catch(e){$("ia").textContent=e.message}};
